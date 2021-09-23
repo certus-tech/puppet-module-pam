@@ -21,9 +21,9 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
   config.vm.provider :virtualbox do |vb|
     vb.customize ["modifyvm", :id, "--memory", "512"]
   end
-  
+
   config.vm.define "el8-pam", autostart: false do |c|
-    c.vm.box = "generic/rhel8"
+    c.vm.box = "centos/8"
     c.vm.hostname = 'el8-pam.example.com'
     c.vm.provision :shell, :path => "tests/provision_basic_el.sh"
     c.vm.provision :shell, :inline => "puppet apply /vagrant/tests/init.pp"
@@ -43,13 +43,6 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
     c.vm.provision :shell, :inline => "puppet apply /vagrant/tests/init.pp"
   end
 
-  config.vm.define "debian8-pam", autostart: false do |c|
-    c.vm.box = "debian/jessie64"
-    c.vm.hostname = 'debian8-pam.example.com'
-    c.vm.provision :shell, :path => "tests/provision_basic_debian.sh"
-    c.vm.provision :shell, :inline => "puppet apply /vagrant/tests/init.pp"
-  end
-
   config.vm.define "debian9-pam", autostart: false do |c|
     c.vm.box = "debian/stretch64"
     c.vm.hostname = 'debian9-pam.example.com'
@@ -64,6 +57,13 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
     c.vm.provision :shell, :inline => "puppet apply /vagrant/tests/init.pp"
   end
 
+  config.vm.define "debian11-pam", autostart: false do |c|
+    c.vm.box = "debian/bullseye64"
+    c.vm.hostname = 'debian11-pam.example.com'
+    c.vm.provision :shell, :path => "tests/provision_basic_debian.sh"
+    c.vm.provision :shell, :inline => "puppet apply /vagrant/tests/init.pp"
+  end
+
   config.vm.define "ubuntu1604-pam", autostart: false do |c|
     c.vm.box = "ubuntu/xenial64"
     c.vm.hostname = 'ubuntu1604-pam.example.com'
@@ -74,6 +74,13 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
   config.vm.define "ubuntu1804-pam", autostart: false do |c|
     c.vm.box = "ubuntu/bionic64"
     c.vm.hostname = 'ubuntu1804-pam.example.com'
+    c.vm.provision :shell, :path => "tests/provision_basic_debian.sh"
+    c.vm.provision :shell, :inline => "puppet apply /vagrant/tests/init.pp"
+  end
+
+  config.vm.define "ubuntu2004-pam", autostart: false do |c|
+    c.vm.box = "ubuntu/focal64"
+    c.vm.hostname = 'ubuntu2004-pam.example.com'
     c.vm.provision :shell, :path => "tests/provision_basic_debian.sh"
     c.vm.provision :shell, :inline => "puppet apply /vagrant/tests/init.pp"
   end
